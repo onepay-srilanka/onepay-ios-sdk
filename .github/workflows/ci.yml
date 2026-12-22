@@ -13,13 +13,31 @@ jobs:
       - name: Select Xcode
         run: sudo xcode-select -s /Applications/Xcode_16.4.app
       - name: Unit tests (iOS Simulator)
-        # Runner images change which simulators they ship, so take whichever
-        # iPhone simulator this Xcode can run instead of naming one.
+        # A runner can start with no simulators listed for this Xcode. Wait for
+        # CoreSimulator, and download the iOS platform if there are still none.
         run: |
-          xcodebuild -showdestinations -scheme OnepayIPG | tee destinations.txt
-          ID=$(grep 'platform:iOS Simulator' destinations.txt | grep 'name:iPhone' \
-            | grep -v 'error:' | head -1 | sed -E 's/.*[ ,]id:([^,]+),.*/\1/')
-          test -n "$ID" || { echo "No iPhone simulator available"; exit 1; }
+          find_iphone() {
+            xcodebuild -showdestinations -scheme OnepayIPG 2>/dev/null \
+              | grep 'platform:iOS Simulator' | grep 'name:iPhone' | grep -v 'error:' \
+              | head -1 | sed -E 's/.*[ ,]id:([^,]+),.*/\1/'
+          }
+          xcrun simctl list runtimes
+          ID=$(find_iphone)
+          for attempt in 1 2 3; do
+            if [ -n "$ID" ]; then break; fi
+            echo "No iPhone simulator yet, retry $attempt"
+            sleep 20
+            ID=$(find_iphone)
+          done
+          if [ -z "$ID" ]; then
+            xcodebuild -downloadPlatform iOS
+            ID=$(find_iphone)
+          fi
+          if [ -z "$ID" ]; then
+            xcrun simctl list devices
+            echo "No iPhone simulator available"
+            exit 1
+          fi
           xcodebuild test \
             -scheme OnepayIPG \
             -destination "platform=iOS Simulator,id=$ID" \
