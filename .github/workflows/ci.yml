@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select Xcode
+        run: sudo xcode-select -s /Applications/Xcode_16.4.app
+      - name: Unit tests (iOS Simulator)
+        run: |
+          xcodebuild test \
+            -scheme OnepayIPG \
+            -destination 'platform=iOS Simulator,name=iPhone 16' \
+            -test-timeouts-enabled YES \
+            -default-test-execution-time-allowance 60
+      - name: Library evolution build (binary XCFramework ready)
+        run: |
+          xcodebuild build \
+            -scheme OnepayIPG \
+            -destination 'generic/platform=iOS' \
+            BUILD_LIBRARY_FOR_DISTRIBUTION=YES
+      - name: Example app
+        run: |
+          xcodebuild build \
+            -project Example/OnepayExample.xcodeproj \
+            -scheme OnepayExample \
+            -destination 'generic/platform=iOS Simulator'
+
+  pods:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lint podspecs
+        run: |
+          pod lib lint OnepayIPGCore.podspec --allow-warnings
+          pod lib lint OnepayIPG.podspec --include-podspecs=OnepayIPGCore.podspec --allow-warnings

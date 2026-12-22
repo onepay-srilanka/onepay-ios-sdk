@@ -1,0 +1,9 @@
+// Sandbox values for the demo. Copy Secrets.example.xcconfig to
+// Secrets.xcconfig (git-ignored) and fill it in; the hash salt never goes in.
+ONEPAY_APP_ID =
+ONEPAY_APP_TOKEN =
+ONEPAY_IDENTITY_HASH =
+ONEPAY_CHECKOUT_HASH =
+// "production" for live payments (real money); anything else is the sandbox.
+ONEPAY_ENV = 
+#include? "Secrets.xcconfig"

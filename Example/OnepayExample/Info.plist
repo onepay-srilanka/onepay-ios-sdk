@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>OnepayAppId</key>
+	<string>$(ONEPAY_APP_ID)</string>
+	<key>OnepayAppToken</key>
+	<string>$(ONEPAY_APP_TOKEN)</string>
+	<key>OnepayIdentityHash</key>
+	<string>$(ONEPAY_IDENTITY_HASH)</string>
+	<key>OnepayCheckoutHash</key>
+	<string>$(ONEPAY_CHECKOUT_HASH)</string>
+	<key>OnepayEnvironment</key>
+	<string>$(ONEPAY_ENV)</string>
+	<key>UILaunchScreen</key>
+	<dict/>
+</dict>
+</plist>

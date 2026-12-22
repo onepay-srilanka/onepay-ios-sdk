@@ -1,0 +1,231 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 60;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A1000001000000000000AA01 /* OnepayExampleApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000001000000000000AB01 /* OnepayExampleApp.swift */; };
+		A1000001000000000000AA02 /* OnepayIPG in Frameworks */ = {isa = PBXBuildFile; productRef = A1000001000000000000AF01 /* OnepayIPG */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		A1000001000000000000AB01 /* OnepayExampleApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnepayExampleApp.swift; sourceTree = "<group>"; };
+		A1000001000000000000AB02 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A1000001000000000000AB03 /* Config.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config.xcconfig; sourceTree = "<group>"; };
+		A1000001000000000000AB04 /* OnepayExample.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = OnepayExample.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A1000001000000000000AC01 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1000001000000000000AA02 /* OnepayIPG in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A1000001000000000000AD01 = {
+			isa = PBXGroup;
+			children = (
+				A1000001000000000000AB03 /* Config.xcconfig */,
+				A1000001000000000000AD02 /* OnepayExample */,
+				A1000001000000000000AD03 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A1000001000000000000AD02 /* OnepayExample */ = {
+			isa = PBXGroup;
+			children = (
+				A1000001000000000000AB01 /* OnepayExampleApp.swift */,
+				A1000001000000000000AB02 /* Info.plist */,
+			);
+			path = OnepayExample;
+			sourceTree = "<group>";
+		};
+		A1000001000000000000AD03 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A1000001000000000000AB04 /* OnepayExample.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A1000001000000000000AE01 /* OnepayExample */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A1000001000000000000B101 /* Build configuration list for PBXNativeTarget "OnepayExample" */;
+			buildPhases = (
+				A1000001000000000000B201 /* Sources */,
+				A1000001000000000000AC01 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = OnepayExample;
+			packageProductDependencies = (
+				A1000001000000000000AF01 /* OnepayIPG */,
+			);
+			productName = OnepayExample;
+			productReference = A1000001000000000000AB04 /* OnepayExample.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A1000001000000000000B301 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+			};
+			buildConfigurationList = A1000001000000000000B102 /* Build configuration list for PBXProject "OnepayExample" */;
+			compatibilityVersion = "Xcode 15.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = A1000001000000000000AD01;
+			packageReferences = (
+				A1000001000000000000B401 /* XCLocalSwiftPackageReference ".." */,
+			);
+			productRefGroup = A1000001000000000000AD03 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A1000001000000000000AE01 /* OnepayExample */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A1000001000000000000B201 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1000001000000000000AA01 /* OnepayExampleApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		A1000001000000000000B501 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = A1000001000000000000AB03 /* Config.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		A1000001000000000000B502 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = A1000001000000000000AB03 /* Config.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		A1000001000000000000B601 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = OnepayExample/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Onepay IPG";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = lk.onepay.example;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A1000001000000000000B602 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = OnepayExample/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Onepay IPG";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = lk.onepay.example;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A1000001000000000000B101 /* Build configuration list for PBXNativeTarget "OnepayExample" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A1000001000000000000B601 /* Debug */,
+				A1000001000000000000B602 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A1000001000000000000B102 /* Build configuration list for PBXProject "OnepayExample" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A1000001000000000000B501 /* Debug */,
+				A1000001000000000000B502 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		A1000001000000000000B401 /* XCLocalSwiftPackageReference ".." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ..;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		A1000001000000000000AF01 /* OnepayIPG */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = OnepayIPG;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = A1000001000000000000B301 /* Project object */;
+}

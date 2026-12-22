@@ -1,0 +1,11 @@
+.DS_Store
+.build/
+.swiftpm/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+Pods/
+Example/Secrets.xcconfig
+
+# Internal notes, not published until the repo is ready
+DEVELOPMENT.md
