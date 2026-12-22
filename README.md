@@ -38,18 +38,22 @@ salt stays on **your server**: it makes the two hashes the app sends.
 ### Swift Package Manager
 
 In Xcode: **File → Add Package Dependencies…** and enter
-`https://github.com/onepay-srilanka/onepay-ipg-ios-sdk`. Or in `Package.swift`:
+`https://github.com/onepay-srilanka/onepay-ios-sdk`. Or in `Package.swift`:
 
 ```swift
-.package(url: "https://github.com/onepay-srilanka/onepay-ipg-ios-sdk", from: "1.0.0")
+.package(url: "https://github.com/onepay-srilanka/onepay-ios-sdk", from: "1.0.0")
 // target dependency:
-.product(name: "OnepayIPG", package: "onepay-ipg-ios-sdk")
+.product(name: "OnepayIPG", package: "onepay-ios-sdk")
 ```
 
 ### CocoaPods
 
+The pods are installed from this repository, not from CocoaPods trunk, so add
+both lines to your `Podfile`:
+
 ```ruby
-pod 'OnepayIPG', '~> 1.0'
+pod 'OnepayIPGCore', :git => 'https://github.com/onepay-srilanka/onepay-ios-sdk.git', :tag => '1.0.0'
+pod 'OnepayIPG', :git => 'https://github.com/onepay-srilanka/onepay-ios-sdk.git', :tag => '1.0.0'
 ```
 
 No Info.plist entries, entitlements or font registration are needed.

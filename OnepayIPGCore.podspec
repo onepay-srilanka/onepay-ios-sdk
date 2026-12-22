@@ -10,7 +10,7 @@ Onepay IPG payment sheet. Use the OnepayIPG pod for the ready-made sheet.
   s.homepage         = 'https://www.onepay.lk'
   s.license          = { :type => 'MIT', :file => 'LICENSE' }
   s.author           = 'Onepay'
-  s.source           = { :git => 'https://github.com/onepay-srilanka/onepay-ipg-ios-sdk.git', :tag => s.version.to_s }
+  s.source           = { :git => 'https://github.com/onepay-srilanka/onepay-ios-sdk.git', :tag => s.version.to_s }
   s.ios.deployment_target = '15.0'
   s.swift_version    = '5.9'
   s.source_files     = 'Sources/OnepayCore/**/*.swift'
