@@ -13,10 +13,16 @@ jobs:
       - name: Select Xcode
         run: sudo xcode-select -s /Applications/Xcode_16.4.app
       - name: Unit tests (iOS Simulator)
+        # Runner images change which simulators they ship, so take whichever
+        # iPhone simulator this Xcode can run instead of naming one.
         run: |
+          xcodebuild -showdestinations -scheme OnepayIPG | tee destinations.txt
+          ID=$(grep 'platform:iOS Simulator' destinations.txt | grep 'name:iPhone' \
+            | grep -v 'error:' | head -1 | sed -E 's/.*[ ,]id:([^,]+),.*/\1/')
+          test -n "$ID" || { echo "No iPhone simulator available"; exit 1; }
           xcodebuild test \
             -scheme OnepayIPG \
-            -destination 'platform=iOS Simulator,name=iPhone 16' \
+            -destination "platform=iOS Simulator,id=$ID" \
             -test-timeouts-enabled YES \
             -default-test-execution-time-allowance 60
       - name: Library evolution build (binary XCFramework ready)
